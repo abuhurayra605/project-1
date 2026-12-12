@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f6f0">
+  <title>Restaurant admin — Saffron &amp; Stone</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="admin.css">
+  <script src="store.js" defer></script>
+  <script src="admin.js" defer></script>
+</head>
+<body class="admin-body">
+  <header class="admin-header"><a class="brand" href="index.html"><span class="brand-mark">S<span>&amp;</span>S</span><span class="brand-name">SAFFRON <i>&amp;</i> STONE<small>NEIGHBOURHOOD KITCHEN</small></span></a><div class="admin-header-right"><span class="admin-live"><i></i> RESTAURANT DASHBOARD</span><a class="back-to-site" href="index.html">← VIEW WEBSITE</a></div></header>
+  <main class="admin-main">
+    <div class="admin-title-row"><div><p class="eyebrow"><span class="eyebrow-line"></span> YOUR LITTLE CORNER OF THE INTERNET</p><h1>Good morning, <em>chef.</em></h1><p class="admin-subtitle">A little look at what’s happening at your table today.</p></div><span class="today-label" id="today-label"></span></div>
+    <section class="stats-grid" aria-label="Restaurant overview"><article class="stat-card"><span>NEW ORDERS</span><b id="stat-orders">0</b><small>ready for a look</small><span class="stat-icon">↗</span></article><article class="stat-card"><span>TABLE REQUESTS</span><b id="stat-reservations">0</b><small>ready to confirm</small><span class="stat-icon">⌖</span></article><article class="stat-card"><span>ON THE MENU</span><b id="stat-menu">0</b><small>lovely things to eat</small><span class="stat-icon">✳</span></article><article class="stat-card revenue-card"><span>ORDER TOTALS</span><b id="stat-revenue">$0</b><small>from all recorded orders</small><span class="stat-icon">$</span></article></section>
+    <nav class="admin-tabs" aria-label="Dashboard sections"><button class="admin-tab active" data-tab="orders">ORDERS <span id="orders-badge">0</span></button><button class="admin-tab" data-tab="reservations">RESERVATIONS <span id="reservations-badge">0</span></button><button class="admin-tab" data-tab="menu">MENU <span id="menu-badge">0</span></button></nav>
+    <section class="admin-panel active" id="panel-orders"><div class="panel-heading"><div><h2>Fresh from the inbox</h2><p>Pickup orders from your lovely customers.</p></div><button class="refresh-button" data-refresh>↻ &nbsp; REFRESH</button></div><div class="table-wrap"><table><thead><tr><th>ORDER</th><th>GUEST</th><th>WHAT THEY’RE HAVING</th><th>TOTAL</th><th>STATUS</th><th>WHEN</th></tr></thead><tbody id="orders-table"></tbody></table></div></section>
+    <section class="admin-panel" id="panel-reservations"><div class="panel-heading"><div><h2>A seat at the table</h2><p>Reservation requests. Give these folks a warm welcome.</p></div><button class="refresh-button" data-refresh>↻ &nbsp; REFRESH</button></div><div class="table-wrap"><table><thead><tr><th>GUEST</th><th>DATE &amp; TIME</th><th>PARTY</th><th>EMAIL</th><th>STATUS</th><th>REQUESTED</th></tr></thead><tbody id="reservations-table"></tbody></table></div></section>
+    <section class="admin-panel" id="panel-menu"><div class="panel-heading"><div><h2>The good stuff</h2><p>Keep your menu fresh. Add, update or remove a dish.</p></div><button class="button button-dark add-menu-button" id="add-menu-button">+ ADD A DISH</button></div><div class="menu-admin-grid" id="menu-admin-grid"></div></section>
+    <p class="storage-notice"><b>DEMO MODE</b> Dashboard changes and orders are saved in this browser only. Connect a secure backend before using this for real customer data.</p>
+  </main>
+  <div class="toast" id="admin-toast" role="status" aria-live="polite"></div>
+  <dialog class="dish-dialog" id="dish-dialog"><form id="dish-form"><div class="dialog-heading"><div><p class="eyebrow">FRESH FROM THE KITCHEN</p><h2 id="dish-dialog-title">Add a dish</h2></div><button type="button" class="icon-button" data-close-dialog aria-label="Close">×</button></div><input type="hidden" name="id"><label>Dish name<input name="name" required maxlength="70" placeholder="e.g. Sunday roast chicken"></label><label>Description<input name="description" required maxlength="120" placeholder="A short, delicious description"></label><div class="form-pair"><label>Category<select name="category" required><option>Small Plates</option><option>Mains</option><option>Desserts</option><option>Drinks</option></select></label><label>Price (USD)<input name="price" type="number" min="0.01" max="9999" step="0.01" required placeholder="18"></label></div><label>Unsplash photo ID<input name="image" required maxlength="100" placeholder="photo-1473093295043-cdd812d0e601"></label><label>Small label<input name="tag" maxlength="35" placeholder="A HOUSE FAVOURITE"></label><button class="button button-dark form-submit" type="submit">SAVE THIS DISH <span>↗</span></button></form></dialog>
+</body>
+</html>
