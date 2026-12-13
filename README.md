@@ -12,4 +12,4 @@ Menu photos use Unsplash image URLs; Google Fonts are loaded from Google Fonts.
 
 ## Publish with GitHub Pages
 
-Pushing to `main` runs the GitHub Actions workflow in `.github/workflows/pages.yml`. After its first successful deployment, the site is available at `https://abuhurayra605.github.io/project-1/` and the dashboard at `https://abuhurayra605.github.io/project-1/admin.html`.
+Pushing to `main` runs the GitHub Actions workflow in `.github/workflows/pages.yml`. After its first successful deployment, the site is available at `https://605.github.io/Resturent/` and the dashboard at `https://abuhurayra605.github.io/Resturent/admin.html`.
